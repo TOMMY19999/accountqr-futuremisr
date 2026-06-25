@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Payment Details</title>
+
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: Arial, Helvetica, sans-serif;
+      }
+
+      body {
+        background: #f4f6f9;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+        padding: 20px;
+      }
+
+      .card {
+        width: 360px;
+        background: #fff;
+        border-radius: 16px;
+        padding: 25px;
+        text-align: center;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.08);
+      }
+
+      h2 {
+        color: #222;
+        margin-bottom: 20px;
+      }
+
+      .account-box {
+        border: 2px dashed #0d6efd;
+        background: #f8fbff;
+        border-radius: 12px;
+        padding: 18px;
+        margin-bottom: 20px;
+      }
+
+      .label {
+        color: #777;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+
+      .account-number {
+        font-size: 28px;
+        font-weight: bold;
+        color: #0d6efd;
+        letter-spacing: 2px;
+        word-break: break-word;
+      }
+
+      button {
+        width: 100%;
+        border: none;
+        outline: none;
+        background: #0d6efd;
+        color: #fff;
+        padding: 14px;
+        border-radius: 10px;
+        cursor: pointer;
+        font-size: 16px;
+        transition: 0.25s;
+      }
+
+      button:hover {
+        background: #0b5ed7;
+      }
+
+      button:active {
+        transform: scale(0.98);
+      }
+
+      #status {
+        height: 22px;
+        margin-top: 12px;
+        color: #16a34a;
+        font-size: 14px;
+        font-weight: bold;
+      }
+
+      img {
+        width: 100%;
+        margin-top: 25px;
+        border-radius: 12px;
+        border: 1px solid #eee;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h2>تحويل إنستا باي</h2>
+
+      <div class="account-box">
+        <div class="label">رقم الحساب</div>
+
+        <div class="account-number" id="accountNumber">
+          410002052205220001000038768
+        </div>
+      </div>
+
+      <button id="copyBtn">📋 نسخ رقم الحساب</button>
+
+      <div id="status"></div>
+
+      <!-- Replace with your image -->
+      <img src="image.png" alt="Payment QR / Structure" />
+    </div>
+
+    <script>
+      const copyBtn = document.getElementById("copyBtn");
+
+      copyBtn.addEventListener("click", copyAccount);
+
+      function copyAccount() {
+        const account = document
+          .getElementById("accountNumber")
+          .innerText.trim();
+
+        if (navigator.clipboard && window.isSecureContext) {
+          navigator.clipboard
+            .writeText(account)
+            .then(showCopied)
+            .catch(() => fallbackCopy(account));
+        } else {
+          fallbackCopy(account);
+        }
+      }
+
+      function fallbackCopy(text) {
+        const textarea = document.createElement("textarea");
+
+        textarea.value = text;
+        textarea.style.position = "fixed";
+        textarea.style.left = "-9999px";
+
+        document.body.appendChild(textarea);
+
+        textarea.focus();
+        textarea.select();
+
+        try {
+          document.execCommand("copy");
+          showCopied();
+        } catch (e) {
+          showError();
+        }
+
+        document.body.removeChild(textarea);
+      }
+
+      function showCopied() {
+        const status = document.getElementById("status");
+
+        status.innerHTML = "✅ Account number copied!";
+
+        setTimeout(() => {
+          status.innerHTML = "";
+        }, 2000);
+      }
+
+      function showError() {
+        const status = document.getElementById("status");
+
+        status.style.color = "#dc3545";
+        status.innerHTML = "❌ Unable to copy.";
+
+        setTimeout(() => {
+          status.innerHTML = "";
+          status.style.color = "#16a34a";
+        }, 2000);
+      }
+    </script>
+  </body>
+</html>
